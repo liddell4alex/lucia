@@ -10,29 +10,43 @@
 **Contact:** alexmixsep@gmail.com <br>
 
 ## Objective
-The objective of this project is to model and simulate an adiabatic heat transfer system without a dissipation coefficient in a metal plate over time. The palte will be represented as a matrix with cells.
+The objective of this project is to model and simulate an adiabatic temperature transfer system without a dissipation coefficient in a metal plate over time.
 
-The metal plate will have an initial temperature. An initial point of heat source will begin to warm the plate, and we will observe how the heat is distribuited throughout the plate.
-
-I will use the physical phenomenon known as thermal conduction.
+The metal plate will have an initial temperature. And a fixed point of constant-temperature thermal source will begin to influence the temperature of the plate, with this we will be able to observe how the applied temperature is distributed along the plate.
 
 ## Model
+
+This is a mathematical-numerical model. This has the following characteristics:
+
+- **Phenomenon**: Heat transfer by conduction.
+- **Physical principle**: Fourier's law.
+- **Mathematical model**: Thermal diffusion equation.
+- **Numerical method**: Finite differences.
+
 **Static conditions:**
-- Rectangular plate with variable dimensions.
-- Represented on a 2D grid.
+- Represented on a 2D grid (matrix).
 - $\Delta x = \Delta y = 0.01$ m equivalent to 1.0 cm
-- Isolated edges— meaning heat cannot escape.
+- $\Delta t = 0.1$ seconds
+- Isolated edges; without a dissipation coefficient.
     - Using ghost cells around the edge, which always have the same temperature as those at the edge.
 
 **Initial conditions:**
+- $Metal \ name$: Information for the visualizer.
+- $\alpha$: Thermal diffusivity of the metal (example: copper = 113e-6)
 - $Dims = (L_x, L_y)$: Plate dimensions.
 - $T_0$: Initial plate temperature. 
 - $T_h$: Heat source temperature.
 - $P = (x_h, y_h)$: Heat source starting cell.
-- $\alpha$: Thermal diffusivity of a metal (example: silver = 113e-6)
+- $Number \ of \ iterations$: Determines the simulation duration, considering that one unit of time is 0.1 s.
 
-## Matematical issues
-I will use the two-dimensional heat equation:
+## Matematical model
+Combining two physical laws (process beyond the scope):
+
+**Law of Conservation of Energy**: This states that, for a very small surface area, the temperature change in that area is the difference between the temperature entering at the edges and the temperature leaving (plus any applied temperature, if present)
+
+**Fourier’s Law**: The law of conduction, which states that heat always flows from the hottest to the coldest, and does so more quickly the greater the temperature difference.
+
+you can form the two-dimensional heat equation, which we will use:
 
 $$
 \frac{\partial T}{\partial t} = \alpha\left(\frac{\partial^2T}{\partial x^2} + \frac{\partial^2T}{\partial y^2}\right)
@@ -55,7 +69,7 @@ It indicates how quickly a temperature variation spreads through a material.
 - $\text{ρ}$: Material density.
 - $c_p$: Specific heat capacity.
 
-Is necessary to discretize the space. For this, the space is divided into points separated by a constant distance: $\Delta x$ horizontally and $\Delta y$ vertically. The temperature will be measured at these points on the plate, which will initially all be at a uniform temperature.
+We start by discretizing the space. For this, the space is divided into points separated by a constant distance: $\Delta x$ horizontally and $\Delta y$ vertically. The temperature will be measured at these points on the plate, which will initially all be at a uniform temperature.
 
 The above is represented by a matrix, where each cell is a point with a temperature.
 
@@ -80,7 +94,7 @@ $$
 
 Now, to simulate the temperature distribution on the plate, it is necessary to know how the temperature at each point changes relative to its neighbors. To do this, we use spatial derivatives, which we approximate using finite differences. Spatial derivatives allow us to determine how temperatures change as we move through space.
 
-To aproximate the value of a function at a $a$, using its derivatives evaluated at a reference point $x$, we use Taylor series:
+To aproximate the value of a function at $a$, using its derivatives evaluated at a reference point $x$, we use Taylor series:
 
 $$
 f(x) \approx \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n
@@ -190,7 +204,7 @@ $$
 Using this procedure, we have discretized the spatial derivatives of temperature, allowing us to numerically calculate their variations in the horizontal and vertical directions. And we can continue:
 
 
-When the heat is applied, the temperature at various cells will change. The change in temperature at the cells within the matrix $\left(\frac{\partial T_{i,j}}{\partial t}\right)$ will be aproximated with:
+When the thermal source is applied, the temperature at various cells will change. The change in temperature at the cells within the matrix $\left(\frac{\partial T_{i,j}}{\partial t}\right)$ will be aproximated with:
 
 $$
 \frac{\partial ^2T_{i,j}}{\partial x^2} \approx \frac{T_{i,j+1} - 2T_{i,j} + T_{i,j-1}}{\Delta x^2}
@@ -208,7 +222,7 @@ $$
 \frac{\partial T_{i,j}}{\partial t} = \alpha\left[\frac{T_{i,j+1} - 2T_{i,j} + T_{i,j-1}}{\Delta x^2}  + \frac{T_{i+1,j} - 2T_{i,j} + T_{i-1,j}}{\Delta y^2}\right]
 $$
 
-The temperature changes over time, and the heat differential equation contains a derivative whith respect to time. This means that it is necessary to measure the change over time. The explicit Euler method will be used to aproximate the change in time.
+The temperature changes over time, and the heat differential equation contains a derivative whith respect to time. This means that it is necessary to measure the change over time. The **explicit Euler method** will be used to aproximate the change in time.
 
 Taking into account:
 
@@ -260,12 +274,12 @@ $$
 \left[\frac{T_{i,1} - T_{i,0}}{\Delta x^2}\right] \ \text{and} \ \left[\frac{T_{1,j} - T_{0,j}}{\Delta y^2}\right]
 $$
 
-About the permanent heat source, it will be defined as:
+About the permanent constant thermal source, it will be defined as:
 
 Given a cell $(x_h, y_h)$
 
 $$
-T_{i,j} = T_h
+T_{x_h,y_h} = T_h
 $$
 
 If $T_h = 100$ C°, that value will be permanent.
@@ -376,8 +390,13 @@ This is where it gets interesting: we can run the simulation for various metals�
 
 And with the visualizers we can get:
 
-<p align="center">
-  <img src="https://i.imgur.com/Hy5sjYH.gif" width="350">
-  <img src="https://i.imgur.com/WEEzX6u.gif" width="350">
-</p>
-
+<table align="center">
+  <tr>
+    <td align="center" valign="middle">
+      <img src="https://i.imgur.com/Hy5sjYH.gif" width="400">
+    </td>
+    <td align="center" valign="middle">
+      <img src="https://i.imgur.com/WEEzX6u.gif" width="400">
+    </td>
+  </tr>
+</table>
