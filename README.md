@@ -393,10 +393,10 @@ And with the visualizers we can get:
 <table align="center">
   <tr>
     <td align="center" valign="middle">
-      <img src="https://i.imgur.com/Hy5sjYH.gif" width="400">
+      <img src="https://i.imgur.com/Hy5sjYH.gif" width="370">
     </td>
     <td align="center" valign="middle">
-      <img src="https://i.imgur.com/WEEzX6u.gif" width="400">
+      <img src="https://i.imgur.com/WEEzX6u.gif" width="370">
     </td>
   </tr>
 </table>
