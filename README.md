@@ -3,10 +3,9 @@
 ## Modeling heat transfer in a metal plate
 
 ## Author
-**Name:** Alejandro Cons Andablo
-
-**Affiliation:** Universidad Nacional Autónoma de México (UNAM)
-
+**Name:** Alejandro Cons Andablo <br>
+**Affiliation:** Universidad Nacional Autónoma de México (UNAM)<br>
+**Course:** Modelado y Simulación <br>
 **Contact:** alexmixsep@gmail.com <br>
 
 ## Objective
@@ -400,3 +399,31 @@ And with the visualizers we can get:
     </td>
   </tr>
 </table>
+
+We could also make several comparisons in a single visualization using one or more metals. For example, for silver alone, I want to:
+
+1. Using two plates made of the same metal, with the same dimensions and the same initial temperature, I want to observe how quickly the entire plate heats up depending on where I place the fixed point of the heat source.
+
+2. Using two plates made of the same metal, with the same dimensions and at room temperature, I want to observe the difference between the cooling and heating rates of the plates, respectively.
+
+Getting:
+
+<table align="center">
+  <tr>
+    <td align="center" valign="middle">
+      <img src="https://i.imgur.com/vs1nnTD.gif" width="370">
+    </td>
+    <td align="center" valign="middle">
+      <img src="https://i.imgur.com/hyZA2yM.gif" width="370">
+    </td>
+  </tr>
+</table>
+
+We can see that placing the heat source in the corner versus in the center does make a difference in how quickly the plate heats up.
+
+We can also see that the plate cools and heats at the same rate. This doesn't make sense, and that's because in this model I didn't take into account the influence of ambient temperature and the heat dissipation coefficient of metals. (Coming soon)
+
+## References
+
+* **Nuclear Power.** *Thermal Diffusivity | Definition*. Disponible en: [nuclear-power.com](https://www.nuclear-power.com/nuclear-engineering/heat-transfer/thermal-conduction/heat-conduction-equation/thermal-diffusivity/)
+* **Simhadri, R. R.** (2021, 19 de abril). *Solving the steady and unsteady 2D heat conduction problem in MATLAB by explicit and implicit solution techniques*. Skill-Lync. Disponible en: [skill-lync.com](https://skill-lync.com/student-projects/week-5-1-mid-term-project-solving-the-steady-and-unsteady-2d-heat-conduction-problem-45)
