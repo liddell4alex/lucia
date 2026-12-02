@@ -1,6 +1,9 @@
 # Simulations
 simulations/*
 
+# Environment
+.venv/
+
 # Prerequisites
 *.d
 
